@@ -31,10 +31,10 @@ Create a `.env` file in the project root directory with the following variables:
 
 ```env
 # Azure AI Project Configuration
-PROJECT_CONNECTION_STRING=your_azure_ai_project_connection_string
+AZURE_OPENAI_ENDPOINT=your_azure_ai_project_connection_string
 
 # OpenAI Configuration (if not using Azure)
-OPENAI_API_KEY=your_openai_api_key
+AZURE_OPENAI_API_KEY=your_openai_api_key
 ```
 
 > **Note**: You'll need either Azure AI Projects credentials or OpenAI API key depending on your configuration.
@@ -65,7 +65,7 @@ python main.py
 
 ## 📊 Sample Input/Output
 
-```powershell
+```
 (.venv) PS C:\git\qr-code-generator-agent-poc\src> py main.py
 Created thread, ID: thread_n1BJ6Xriu91QdsdYV7HNo6zV
 MessageRole.USER: 
