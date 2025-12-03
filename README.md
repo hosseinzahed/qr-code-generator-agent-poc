@@ -31,10 +31,11 @@ Create a `.env` file in the project root directory with the following variables:
 
 ```env
 # Azure AI Project Configuration
-AZURE_OPENAI_ENDPOINT=your_azure_ai_project_connection_string
+AZURE_OPENAI_ENDPOINT="https://your-ai-foundry-resource-name.services.ai.azure.com/api/projects/your-ai-foundry-project"
+
 
 # OpenAI Configuration (if not using Azure)
-AZURE_OPENAI_API_KEY=your_openai_api_key
+AZURE_OPENAI_API_KEY="your-azure-openai-key"
 ```
 
 > **Note**: You'll need either Azure AI Projects credentials or OpenAI API key depending on your configuration.
@@ -82,8 +83,6 @@ MessageRole.USER:
         ✓ Image 2 saved to: qr-code-6833.png (Data: https://www.microsoft.com)
         ✓ Image 3 saved to: qr-code-8210.png (Data: https://www.github.com)
 ```
-```
-
 
 ## 🔧 Features
 
