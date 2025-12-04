@@ -4,12 +4,12 @@ from azure.identity import DefaultAzureCredential
 from azure.ai.agents.models import ListSortOrder
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(override=True)
 
 project = AIProjectClient(
     credential=DefaultAzureCredential(),
     endpoint=os.getenv("AZURE_OPENAI_ENDPOINT"))
-agent = project.agents.get_agent("asst_3ClcYYo9F9mGm9Zt6ADvWHQg")
+agent = project.agents.get_agent(os.getenv("AI_FOUNDRY_AGENT_ID"))
 
 thread = project.agents.threads.create()
 print(f"Created thread, ID: {thread.id}")

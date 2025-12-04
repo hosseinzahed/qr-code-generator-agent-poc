@@ -15,7 +15,14 @@ qr-code-generator-agent-poc/
 
 ## 🚀 Setup Instructions
 
-### 1. Create Virtual Environment
+### 1. Create an Agent in AI Foundry
+
+1. Navigate to [Azure AI Foundry](https://ai.azure.com)
+2. Create a new agent in your AI Foundry project
+3. Add **Code Interpreter** as a tool to the agent
+4. Note the **Agent ID** - you'll need this in the environment variables
+
+### 2. Create Virtual Environment
 
 ```powershell
 # Create a new virtual environment
@@ -25,7 +32,7 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-### 2. Set Environment Variables
+### 3. Set Environment Variables
 
 Create a `.env` file in the project root directory with the following variables:
 
@@ -33,14 +40,16 @@ Create a `.env` file in the project root directory with the following variables:
 # Azure AI Project Configuration
 AZURE_OPENAI_ENDPOINT="https://your-ai-foundry-resource-name.services.ai.azure.com/api/projects/your-ai-foundry-project"
 
-
-# OpenAI Configuration (if not using Azure)
+# Azure OpenAI Key
 AZURE_OPENAI_API_KEY="your-azure-openai-key"
+
+# Azure AI Agent ID
+AI_FOUNDRY_AGENT_ID="your-agent-id-from-ai-foundry"
 ```
 
-> **Note**: You'll need either Azure AI Projects credentials or OpenAI API key depending on your configuration.
+> **Note**: You'll need either Azure AI Projects credentials or OpenAI API key depending on your configuration. The `AI_FOUNDRY_AGENT_ID` is required and should match the agent you created in Step 1.
 
-### 3. Install Dependencies
+### 4. Install Dependencies
 
 ```powershell
 # Install required packages
@@ -48,6 +57,7 @@ pip install -r requirements.txt
 ```
 
 The following packages will be installed:
+
 - `qrcode[pil]` - QR code generation with image support
 - `openai` - OpenAI API client
 - `azure-ai-projects` - Azure AI Projects SDK
@@ -66,10 +76,10 @@ python main.py
 
 ## 📊 Sample Input/Output
 
-```
+````
 (.venv) PS C:\git\qr-code-generator-agent-poc\src> py main.py
 Created thread, ID: thread_n1BJ6Xriu91QdsdYV7HNo6zV
-MessageRole.USER: 
+MessageRole.USER:
         Hi, execute the following python code and return the JSON output.
         Do NOT return any additional text, only the JSON output.
 
@@ -82,7 +92,7 @@ MessageRole.USER:
         ✓ Image 1 saved to: qr-code-4353.png (Data: https://www.leopharma.com)
         ✓ Image 2 saved to: qr-code-6833.png (Data: https://www.microsoft.com)
         ✓ Image 3 saved to: qr-code-8210.png (Data: https://www.github.com)
-```
+````
 
 ## 🔧 Features
 
