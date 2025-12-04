@@ -63,7 +63,7 @@ else:
     for message in messages:
         if message.text_messages:
             text_content = message.text_messages[-1].text.value
-            print(f"{message.role}: {text_content[:200]}..." if len(text_content) > 200 else f"{message.role}: {text_content}")
+            print(f"{message.role}: {text_content}")
             
             # Extract JSON from agent response and save images locally
             if message.role == "assistant":
